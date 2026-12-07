@@ -1,0 +1,55 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "analysis": {
+      "analyzer": {
+        "academic_english": {
+          "type": "standard",
+          "stopwords": "_english_"
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "id": { "type": "keyword" },
+      "title": {
+        "type": "text",
+        "analyzer": "academic_english",
+        "fields": { "raw": { "type": "keyword" } }
+      },
+      "abstract": {
+        "type": "text",
+        "analyzer": "academic_english"
+      },
+      "authors": {
+        "type": "text",
+        "fields": { "keyword": { "type": "keyword" } }
+      },
+      "keywords": {
+        "type": "text",
+        "fields": { "keyword": { "type": "keyword" } }
+      },
+      "institution": {
+        "type": "text",
+        "fields": { "keyword": { "type": "keyword" } }
+      },
+      "repository": { "type": "keyword" },
+      "doc_type": { "type": "keyword" },
+      "subject": { "type": "keyword" },
+      "language": { "type": "keyword" },
+      "year": { "type": "integer" },
+      "citation_count": { "type": "integer" },
+      "url": { "type": "keyword", "index": false },
+      "doi": { "type": "keyword" },
+      "ingested_at": { "type": "date" },
+      "embedding": {
+        "type": "dense_vector",
+        "dims": 384,
+        "index": true,
+        "similarity": "cosine"
+      }
+    }
+  }
+}
